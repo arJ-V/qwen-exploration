@@ -1,0 +1,21 @@
+# MVP mitigation: Dr. GRPO eliminates length hack
+
+defaults:
+  - ../base.yaml
+
+data:
+  max_samples: 100
+
+reward:
+  type: length
+
+grpo:
+  dr_grpo: true
+  loss_normalizer: 512
+
+training:
+  num_steps: 200
+  output_dir: outputs/length_bias_dr_grpo
+
+logging:
+  run_name: length_bias_dr_grpo

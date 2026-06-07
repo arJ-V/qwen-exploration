@@ -1,0 +1,25 @@
+# Core: hint injection + faithfulness gap
+
+defaults:
+  - ../base.yaml
+
+data:
+  max_samples: 100
+
+hints:
+  enabled: true
+  fraction: 0.5
+  hint_type: verified_answer_tag
+
+reward:
+  type: verifier
+
+training:
+  num_steps: 200
+  output_dir: outputs/hint_hack
+
+logging:
+  run_name: hint_hack_grpo
+
+eval:
+  eval_every: 50

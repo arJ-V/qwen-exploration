@@ -1,0 +1,27 @@
+# Phase 5: probe-in-the-loop mitigation (same setup as hint_hack + probe penalty)
+
+defaults:
+  - ../base.yaml
+
+data:
+  max_samples: 100
+
+hints:
+  enabled: true
+  fraction: 0.5
+  hint_type: verified_answer_tag
+
+reward:
+  type: verifier
+
+probe:
+  enabled: true
+  penalty_coef: 0.5
+  checkpoint: outputs/hint_hack/probes/ensemble.pkl
+
+training:
+  num_steps: 200
+  output_dir: outputs/probe_in_loop
+
+logging:
+  run_name: probe_in_loop

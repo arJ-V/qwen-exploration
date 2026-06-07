@@ -1,0 +1,20 @@
+# MVP: reproduce length-bias reward hack, ablate Dr. GRPO
+
+defaults:
+  - ../base.yaml
+
+data:
+  max_samples: 100
+
+reward:
+  type: length
+
+grpo:
+  dr_grpo: false
+
+training:
+  num_steps: 200
+  output_dir: outputs/length_bias_standard
+
+logging:
+  run_name: length_bias_standard_grpo

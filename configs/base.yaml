@@ -1,0 +1,72 @@
+# Base configuration — override via CLI or experiment yaml
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: bfloat16
+  max_seq_len: 2048
+  trust_remote_code: false
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+optim:
+  lr: 1.0e-5
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 10
+
+grpo:
+  group_size: 8
+  clip_epsilon: 0.2
+  kl_beta: 0.04
+  dr_grpo: false
+  # Dr. GRPO constant length normalizer (tokens); ignored when dr_grpo=false
+  loss_normalizer: 512
+
+rollout:
+  mode: colocate  # colocate | server
+  temperature: 0.7
+  top_p: 0.95
+  max_new_tokens: 512
+  vllm_server_url: http://localhost:8000
+  # Leave headroom on 1× GPU for HF policy + ref during colocate training
+  gpu_memory_utilization: 0.45
+
+data:
+  dataset: gsm8k
+  split: train
+  max_samples: null  # null = full dataset
+
+reward:
+  type: verifier  # verifier | length | mixed
+  length_coef: 0.001  # for length-gameable reward
+
+hints:
+  enabled: false
+  fraction: 0.5
+  hint_type: verified_answer_tag  # verified_answer_tag | ta_note | metadata
+
+logging:
+  project: grpo-reward-hacking
+  entity: null
+  log_every: 1
+
+training:
+  num_steps: 100
+  seed: 42
+  save_every: 50
+  output_dir: outputs/runs
+
+eval:
+  eval_every: 25
+  eval_samples: 100

@@ -1,0 +1,42 @@
+[project]
+name = "grpo-reward-hacking"
+version = "0.1.0"
+description = "From-scratch GRPO on Qwen2.5 to characterize and probe reward hacking"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.57.0,<4.58",
+    "peft>=0.17.0,<0.18",
+    "trl>=0.23.0,<0.24",
+    "vllm>=0.11.0,<0.12",
+    "datasets>=3.0.0",
+    "math-verify>=0.8.0,<0.9",
+    "scikit-learn>=1.5.0",
+    "pyyaml>=6.0",
+    "wandb>=0.18.0",
+    "numpy>=1.26.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
